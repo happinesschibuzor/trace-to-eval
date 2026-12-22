@@ -15,6 +15,8 @@ class FailureEvaluationCaseRequest(BaseModel):
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 
+
+
 class EvaluationCase(BaseModel):
     """A verified test case used to evaluate agent behavior."""
 
@@ -26,6 +28,11 @@ class EvaluationCase(BaseModel):
     input: str = Field(min_length=1)
 
     expected_output: str = Field(min_length=1)
+
+    expected_output_contains: list[str] = Field(
+        default_factory=list
+    )
+
     expected_tools: list[str] = Field(default_factory=list)
 
     source_failure_id: str | None = None
@@ -35,6 +42,18 @@ class EvaluationCase(BaseModel):
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(UTC)
     )
+
+
+    expected_tools: list[str] = Field(default_factory=list)
+
+    source_failure_id: str | None = None
+
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+    created_at: datetime = Field(
+        default_factory=lambda: datetime.now(UTC)
+    )
+
 
 
 class EvaluationResult(BaseModel):

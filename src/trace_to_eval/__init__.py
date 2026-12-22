@@ -1,2 +1,5 @@
-def main() -> None:
-    print("Hello from trace-to-eval!")
+
+from trace_to_eval.cli import main
+
+__all__ = ["main"]
+

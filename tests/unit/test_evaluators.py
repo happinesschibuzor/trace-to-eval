@@ -188,3 +188,125 @@ def test_evaluation_score_calculation(
     result = evaluate_agent_response(case, response)
 
     assert result.score == expected_score
+
+
+def test_evaluation_passes_when_required_phrase_is_present():
+    case = create_case(expected_output="The result is 20.")
+    case.expected_output_contains = ["20"]
+
+    response = create_response(
+        answer="12 plus 8 equals 20."
+    )
+
+    result = evaluate_agent_response(case, response)
+
+    assert result.passed is True
+    assert result.score == 1.0
+    assert "required output phrases were present" in result.feedback
+
+
+def test_evaluation_matches_required_phrase_case_insensitively():
+    case = create_case()
+    case.expected_output_contains = ["Calculation Successful"]
+
+    response = create_response(
+        answer="CALCULATION SUCCESSFUL"
+    )
+
+    result = evaluate_agent_response(case, response)
+
+    assert result.passed is True
+
+
+def test_required_phrase_does_not_match_partial_word():
+    case = create_case()
+    case.expected_output_contains = ["20"]
+
+    response = create_response(
+        answer="The result is 120."
+    )
+
+    result = evaluate_agent_response(case, response)
+
+    assert result.passed is False
+    assert result.score == 0.0
+
+
+def test_evaluation_fails_when_required_phrase_is_missing():
+    case = create_case()
+    case.expected_output_contains = ["20"]
+
+    response = create_response(
+        answer="The result is 21."
+    )
+
+    result = evaluate_agent_response(case, response)
+
+    assert result.passed is False
+    assert "Required output phrases missing" in result.feedback
+
+
+def test_all_required_phrases_must_be_present():
+    case = create_case()
+    case.expected_output_contains = ["20", "correct"]
+
+    response = create_response(
+        answer="The result is 20."
+    )
+
+    result = evaluate_agent_response(case, response)
+
+    assert result.passed is False
+    assert "correct" in result.feedback
+
+
+def test_required_phrases_and_expected_tools_are_independent():
+    case = create_case()
+    case.expected_output_contains = ["20"]
+    case.expected_tools = ["calculate"]
+
+    response = create_response(
+        answer="12 plus 8 equals 20."
+    )
+
+    result = evaluate_agent_response(case, response)
+
+    assert result.passed is False
+    assert result.score == 0.5
+    assert "calculate" in result.feedback
+
+
+def test_required_phrases_pass_when_expected_tool_is_called():
+    case = create_case()
+    case.expected_output_contains = ["20"]
+    case.expected_tools = ["calculate"]
+
+    response = create_response(
+        answer="12 plus 8 equals 20.",
+        tool_calls=[
+            ToolExecution(
+                tool_name="calculate",
+                arguments={"operation": "add", "a": 12, "b": 8},
+                result="20",
+                success=True,
+            )
+        ],
+    )
+
+    result = evaluate_agent_response(case, response)
+
+    assert result.passed is True
+    assert result.score == 1.0
+
+
+def test_empty_required_phrase_does_not_match():
+    case = create_case()
+    case.expected_output_contains = [""]
+
+    response = create_response(
+        answer="The result is 20."
+    )
+
+    result = evaluate_agent_response(case, response)
+
+    assert result.passed is False

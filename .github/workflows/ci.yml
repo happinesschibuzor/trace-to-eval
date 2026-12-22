@@ -46,5 +46,8 @@ jobs:
       - name: Run Ruff
         run: uv run ruff check src tests
 
-      - name: Run test suite
+      - name: Run regression pipeline integration test
+        run: uv run pytest tests/integration/test_regression_pipeline.py -q
+
+      - name: Run complete test suite
         run: uv run pytest tests -q

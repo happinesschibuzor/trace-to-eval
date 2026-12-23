@@ -10,7 +10,7 @@ from trace_to_eval.instrumentation.tracing import (
 
 def test_tracing_disabled_returns_no_client():
     with patch("trace_to_eval.instrumentation.tracing.get_settings") as mock_settings:
-        mock_settings.return_value.tracing_enabled = False
+        mock_settings.return_value.langfuse_enabled = False
 
         assert get_tracing_client() is None
 

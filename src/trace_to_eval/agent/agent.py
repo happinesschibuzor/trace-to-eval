@@ -7,6 +7,7 @@ from openai import AsyncOpenAI
 from trace_to_eval.agent.tool_definitions import TOOLS
 from trace_to_eval.agent.tools import execute_tool
 from trace_to_eval.config import get_settings
+from trace_to_eval.instrumentation.tracing import trace_operation
 from trace_to_eval.schemas.agent import (
     AgentResponse,
     ToolExecution,
@@ -43,6 +44,20 @@ class TraceableAgent:
         self.max_iterations = max_iterations
 
     async def run(self, message: str) -> AgentResponse:
+        """Execute an agent request inside an observability span."""
+
+        with trace_operation(
+            name="agent.run",
+            metadata={
+                "agent.model": self.model,
+                "agent.max_iterations": self.max_iterations,
+            },
+        ):
+            return await self._run(message)
+
+    async def _run(self, message: str) -> AgentResponse:
+        """Execute the agent's LLM and tool-calling loop."""
+
         messages: list[dict[str, Any]] = [
             {
                 "role": "system",
@@ -57,13 +72,20 @@ class TraceableAgent:
         executions: list[ToolExecution] = []
 
         for iteration in range(1, self.max_iterations + 1):
-            response = await self.client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                tools=TOOLS,
-                tool_choice="auto",
-                temperature=0,
-            )
+            with trace_operation(
+                name="llm.request",
+                metadata={
+                    "llm.model": self.model,
+                    "agent.iteration": iteration,
+                },
+            ):
+                response = await self.client.chat.completions.create(
+                    model=self.model,
+                    messages=messages,
+                    tools=TOOLS,
+                    tool_choice="auto",
+                    temperature=0,
+                )
 
             assistant_message = response.choices[0].message
 
@@ -82,11 +104,21 @@ class TraceableAgent:
                 arguments: dict[str, Any] = {}
 
                 try:
-                    arguments = json.loads(tool_call.function.arguments)
+                    with trace_operation(
+                        name="tool.execute",
+                        metadata={
+                            "tool.name": tool_name,
+                            "agent.iteration": iteration,
+                        },
+                    ):
+                        arguments = json.loads(tool_call.function.arguments)
 
-                    result = execute_tool(tool_name, arguments)
+                        result = execute_tool(
+                            tool_name,
+                            arguments,
+                        )
 
-                    result_text = json.dumps(result)
+                        result_text = json.dumps(result)
 
                     executions.append(
                         ToolExecution(
@@ -129,7 +161,7 @@ class TraceableAgent:
                 )
 
         return AgentResponse(
-            answer="Agent stopped because the maximum iteration limit was reached.",
+            answer=("Agent stopped because the maximum iteration limit was reached."),
             tool_calls=executions,
             iterations=self.max_iterations,
             success=False,

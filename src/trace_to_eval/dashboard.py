@@ -211,7 +211,9 @@ def percentage(value: float) -> str:
     return f"{value:.1%}"
 
 
-def result_dataframe(results: list[EvaluationResult]) -> pd.DataFrame:
+def result_dataframe(
+    results: list[EvaluationResult],
+) -> pd.DataFrame:
     return pd.DataFrame(
         [
             {
@@ -312,7 +314,7 @@ def render_overview(
             )
             st.dataframe(
                 frame,
-                use_container_width=True,
+                width="stretch",
                 hide_index=True,
             )
         else:
@@ -384,7 +386,7 @@ def render_runs(
         st.markdown("#### Case results")
         st.dataframe(
             result_dataframe(results),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -435,7 +437,7 @@ def render_cases(cases: list[EvaluationCase]) -> None:
             for case in cases
         ]
     )
-    st.dataframe(frame, use_container_width=True, hide_index=True)
+    st.dataframe(frame, width="stretch", hide_index=True)
 
     selected_case = st.selectbox(
         "Inspect a test case",
@@ -538,7 +540,7 @@ def render_regressions(
 
     st.dataframe(
         comparison_frame,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -572,7 +574,7 @@ def render_regressions(
 
     st.dataframe(
         gate_frame,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -581,7 +583,7 @@ def render_regressions(
     if comparison["regressions"]:
         st.dataframe(
             pd.DataFrame(comparison["regressions"]),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
     else:
@@ -592,7 +594,7 @@ def render_regressions(
     if comparison["improvements"]:
         st.dataframe(
             pd.DataFrame(comparison["improvements"]),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
     else:
@@ -634,7 +636,7 @@ def render_failures(failures: list[FailureRecord]) -> None:
 
     st.dataframe(
         frame,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -707,7 +709,7 @@ def render_judges(judges: list[LLMJudgeResult]) -> None:
 
     st.dataframe(
         frame,
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 
@@ -735,7 +737,7 @@ def render_judges(judges: list[LLMJudgeResult]) -> None:
                     for score in selected_judge.scores
                 ]
             ),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -782,7 +784,7 @@ def main() -> None:
 
     if st.sidebar.button(
         "Refresh dashboard",
-        use_container_width=True,
+        width="stretch",
     ):
         st.rerun()
 
@@ -791,19 +793,26 @@ def main() -> None:
     st.sidebar.caption(f"Failure DB: {failure_db}")
     st.sidebar.caption("Database access: read-only")
 
+    # Missing databases must not stop dashboard rendering.
     if not evaluation_db.exists():
-        st.error(f"Evaluation database not found: {evaluation_db}")
-        st.stop()
+        st.warning(
+            f"Evaluation database not found: {evaluation_db}. "
+            "Showing an empty dashboard until data is available."
+        )
 
     if not failure_db.exists():
-        st.warning(f"Failure database not found: {failure_db}")
+        st.warning(
+            f"Failure database not found: {failure_db}. Failure records will be empty."
+        )
 
+    # All loaders safely return empty lists for missing databases.
     runs = load_runs(evaluation_db)
     results = load_results(evaluation_db)
     cases = load_cases(evaluation_db)
     failures = load_failures(failure_db)
     judges = load_judge_results(evaluation_db)
 
+    # Create tabs regardless of whether local databases exist.
     tabs = st.tabs(
         [
             "Overview",

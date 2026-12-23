@@ -51,3 +51,6 @@ jobs:
 
       - name: Run complete test suite
         run: uv run pytest tests -q
+
+      - name: Check Ruff formatting
+        run: uv run ruff format --check src tests

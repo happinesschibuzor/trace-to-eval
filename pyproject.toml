@@ -1,7 +1,7 @@
 [project]
 name = "trace-to-eval"
 version = "0.1.0"
-description = "Add your description here"
+description = "Capture AI agent failures, evaluate behavior, detect regressions, and enforce CI quality gates."
 readme = "README.md"
 authors = [
     { name = "Happiness Chibuzor", email = "happinesschib@gmail.com" }

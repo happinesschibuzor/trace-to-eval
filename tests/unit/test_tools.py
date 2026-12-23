@@ -1,4 +1,3 @@
-
 import pytest
 
 from trace_to_eval.agent.tools import (

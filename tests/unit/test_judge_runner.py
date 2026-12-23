@@ -1,4 +1,3 @@
-
 from types import SimpleNamespace
 
 import pytest
@@ -160,9 +159,7 @@ async def test_run_dataset_with_judge_returns_both_result_lists():
         llm_judge=FakeJudge(),
     )
 
-    results, judge_results = (
-        await runner.run_dataset_with_judge(cases)
-    )
+    results, judge_results = await runner.run_dataset_with_judge(cases)
 
     assert len(results) == 2
     assert len(judge_results) == 2

@@ -1,4 +1,3 @@
-
 import operator
 from typing import Any
 
@@ -10,16 +9,11 @@ OPERATIONS = {
 }
 
 KNOWLEDGE_BASE = {
-    "leave_policy": (
-        "Employees receive 20 working days of annual leave per year."
-    ),
+    "leave_policy": ("Employees receive 20 working days of annual leave per year."),
     "remote_work": (
-        "Employees may work remotely up to 3 days per week "
-        "with manager approval."
+        "Employees may work remotely up to 3 days per week with manager approval."
     ),
-    "sick_leave": (
-        "Employees must notify their manager when taking sick leave."
-    ),
+    "sick_leave": ("Employees must notify their manager when taking sick leave."),
 }
 
 

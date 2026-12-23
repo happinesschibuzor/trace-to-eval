@@ -1,4 +1,3 @@
-
 import sqlite3
 from pathlib import Path
 
@@ -201,10 +200,7 @@ class SQLiteEvaluationStore:
                 (limit,),
             ).fetchall()
 
-        return [
-            EvaluationCase.model_validate_json(row[0])
-            for row in rows
-        ]
+        return [EvaluationCase.model_validate_json(row[0]) for row in rows]
 
     def delete(self, case_id: str) -> bool:
         """Delete an evaluation case. Return whether it existed."""
@@ -224,9 +220,7 @@ class SQLiteEvaluationStore:
         """Return the total number of evaluation cases."""
 
         with self._get_connection() as connection:
-            row = connection.execute(
-                "SELECT COUNT(*) FROM evaluation_cases"
-            ).fetchone()
+            row = connection.execute("SELECT COUNT(*) FROM evaluation_cases").fetchone()
 
         return int(row[0])
 
@@ -299,10 +293,7 @@ class SQLiteEvaluationStore:
                 (limit,),
             ).fetchall()
 
-        return [
-            EvaluationResult.model_validate_json(row[0])
-            for row in rows
-        ]
+        return [EvaluationResult.model_validate_json(row[0]) for row in rows]
 
     def list_results_for_case(
         self,
@@ -326,10 +317,7 @@ class SQLiteEvaluationStore:
                 (case_id, limit),
             ).fetchall()
 
-        return [
-            EvaluationResult.model_validate_json(row[0])
-            for row in rows
-        ]
+        return [EvaluationResult.model_validate_json(row[0]) for row in rows]
 
     def count_results(self) -> int:
         """Return the total number of deterministic results."""
@@ -411,10 +399,7 @@ class SQLiteEvaluationStore:
                 (limit,),
             ).fetchall()
 
-        return [
-            EvaluationRun.model_validate_json(row[0])
-            for row in rows
-        ]
+        return [EvaluationRun.model_validate_json(row[0]) for row in rows]
 
     def list_results_for_run(
         self,
@@ -438,10 +423,7 @@ class SQLiteEvaluationStore:
                 (run_id, limit),
             ).fetchall()
 
-        return [
-            EvaluationResult.model_validate_json(row[0])
-            for row in rows
-        ]
+        return [EvaluationResult.model_validate_json(row[0]) for row in rows]
 
     def save_judge_result(
         self,
@@ -534,10 +516,7 @@ class SQLiteEvaluationStore:
                 parameters,
             ).fetchall()
 
-        return [
-            LLMJudgeResult.model_validate_json(row[0])
-            for row in rows
-        ]
+        return [LLMJudgeResult.model_validate_json(row[0]) for row in rows]
 
     def list_judge_results_for_run(
         self,

@@ -1,4 +1,3 @@
-
 from uuid import uuid4
 
 from trace_to_eval.evaluation.evaluators import evaluate_agent_response
@@ -118,9 +117,7 @@ class EvaluationRunner:
 
         if cases is None:
             if self.evaluation_store is None:
-                raise ValueError(
-                    "An evaluation store is required to load saved cases."
-                )
+                raise ValueError("An evaluation store is required to load saved cases.")
 
             cases = self.evaluation_store.list_all(limit=10000)
 
@@ -147,15 +144,11 @@ class EvaluationRunner:
         """Run deterministic and judge evaluations for a dataset."""
 
         if self.llm_judge is None:
-            raise ValueError(
-                "LLMJudge must be configured to run judge evaluations."
-            )
+            raise ValueError("LLMJudge must be configured to run judge evaluations.")
 
         if cases is None:
             if self.evaluation_store is None:
-                raise ValueError(
-                    "An evaluation store is required to load saved cases."
-                )
+                raise ValueError("An evaluation store is required to load saved cases.")
 
             cases = self.evaluation_store.list_all(limit=10000)
 
@@ -227,9 +220,7 @@ class EvaluationRunner:
         failed_cases = total_cases - passed_cases
 
         pass_rate = passed_cases / total_cases
-        average_score = (
-            sum(result.score for result in results) / total_cases
-        )
+        average_score = sum(result.score for result in results) / total_cases
 
         return EvaluationSummary(
             total_cases=total_cases,

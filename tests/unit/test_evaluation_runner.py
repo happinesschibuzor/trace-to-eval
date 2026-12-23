@@ -1,4 +1,3 @@
-
 from unittest.mock import AsyncMock
 
 import pytest
@@ -46,9 +45,7 @@ def mock_agent():
 
 @pytest.fixture
 def evaluation_store(tmp_path):
-    return SQLiteEvaluationStore(
-        tmp_path / "evaluation_cases.db"
-    )
+    return SQLiteEvaluationStore(tmp_path / "evaluation_cases.db")
 
 
 @pytest.mark.asyncio
@@ -57,9 +54,7 @@ async def test_runner_executes_agent(evaluation_case, mock_agent):
 
     result = await runner.run_case(evaluation_case)
 
-    mock_agent.run.assert_awaited_once_with(
-        "What is 2 + 2?"
-    )
+    mock_agent.run.assert_awaited_once_with("What is 2 + 2?")
     assert result.passed is True
     assert result.score == 1.0
     assert result.actual_output == "4"
@@ -93,9 +88,7 @@ async def test_runner_propagates_agent_exception(
     evaluation_case,
     mock_agent,
 ):
-    mock_agent.run.side_effect = RuntimeError(
-        "Agent execution failed."
-    )
+    mock_agent.run.side_effect = RuntimeError("Agent execution failed.")
 
     runner = EvaluationRunner(mock_agent)
 
@@ -141,9 +134,7 @@ async def test_runner_executes_supplied_dataset(
 
     runner = EvaluationRunner(mock_agent)
 
-    results = await runner.run_dataset(
-        [evaluation_case, second_case]
-    )
+    results = await runner.run_dataset([evaluation_case, second_case])
 
     assert len(results) == 2
     assert all(result.passed for result in results)
@@ -222,7 +213,6 @@ def test_runner_summarizes_empty_results(mock_agent):
     assert summary.average_score == 0.0
 
 
-
 @pytest.mark.asyncio
 async def test_runner_persists_single_case_result(
     evaluation_case,
@@ -263,9 +253,7 @@ async def test_runner_persists_all_dataset_results(
         evaluation_store=evaluation_store,
     )
 
-    results = await runner.run_dataset(
-        cases=[evaluation_case, second_case]
-    )
+    results = await runner.run_dataset(cases=[evaluation_case, second_case])
 
     assert len(results) == 2
     assert evaluation_store.count_results() == 2
@@ -276,7 +264,6 @@ async def test_runner_persists_all_dataset_results(
         evaluation_case.case_id,
         second_case.case_id,
     }
-
 
 
 # --------------------------------------------------
@@ -301,9 +288,7 @@ async def test_dataset_results_share_same_run_id(
         evaluation_store=evaluation_store,
     )
 
-    results = await runner.run_dataset(
-        [evaluation_case, second_case]
-    )
+    results = await runner.run_dataset([evaluation_case, second_case])
 
     run_ids = {result.run_id for result in results}
 
@@ -402,20 +387,14 @@ async def test_dataset_run_metrics_match_results(
         evaluation_store=evaluation_store,
     )
 
-    results = await runner.run_dataset(
-        [evaluation_case, second_case]
-    )
+    results = await runner.run_dataset([evaluation_case, second_case])
 
     run = evaluation_store.get_run(results[0].run_id)
 
     assert run is not None
     assert run.total_cases == len(results)
-    assert run.passed_cases == sum(
-        result.passed for result in results
-    )
-    assert run.failed_cases == sum(
-        not result.passed for result in results
-    )
+    assert run.passed_cases == sum(result.passed for result in results)
+    assert run.failed_cases == sum(not result.passed for result in results)
     assert run.average_score == pytest.approx(
         sum(result.score for result in results) / len(results)
     )

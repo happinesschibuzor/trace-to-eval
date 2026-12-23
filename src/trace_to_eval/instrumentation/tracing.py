@@ -1,4 +1,3 @@
-
 import logging
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -17,13 +16,8 @@ def get_tracing_client():
     if not settings.tracing_enabled:
         return None
 
-    if not (
-        settings.langfuse_public_key
-        and settings.langfuse_secret_key
-    ):
-        logger.warning(
-            "Langfuse credentials are missing. Tracing is disabled."
-        )
+    if not (settings.langfuse_public_key and settings.langfuse_secret_key):
+        logger.warning("Langfuse credentials are missing. Tracing is disabled.")
         return None
 
     return get_client()

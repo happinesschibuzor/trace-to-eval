@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI, HTTPException
 
 from trace_to_eval.agent.agent import TraceableAgent

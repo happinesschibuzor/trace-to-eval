@@ -1,4 +1,3 @@
-
 import re
 
 from trace_to_eval.schemas.agent import AgentResponse
@@ -30,13 +29,10 @@ def evaluate_agent_response(
 
     if case.expected_output_contains:
         required_phrases = [
-            normalize_output(phrase)
-            for phrase in case.expected_output_contains
+            normalize_output(phrase) for phrase in case.expected_output_contains
         ]
 
-        invalid_phrases = [
-            phrase for phrase in required_phrases if not phrase
-        ]
+        invalid_phrases = [phrase for phrase in required_phrases if not phrase]
 
         missing_phrases = [
             phrase
@@ -51,23 +47,17 @@ def evaluate_agent_response(
         missing_phrases = []
 
     actual_tools = [
-        tool_call.tool_name
-        for tool_call in response.tool_calls
-        if tool_call.success
+        tool_call.tool_name for tool_call in response.tool_calls if tool_call.success
     ]
 
-    missing_tools = [
-        tool
-        for tool in case.expected_tools
-        if tool not in actual_tools
-    ]
+    missing_tools = [tool for tool in case.expected_tools if tool not in actual_tools]
 
     output_score = 1.0 if output_matches else 0.0
 
     if case.expected_tools:
-        tools_score = (
-            len(case.expected_tools) - len(missing_tools)
-        ) / len(case.expected_tools)
+        tools_score = (len(case.expected_tools) - len(missing_tools)) / len(
+            case.expected_tools
+        )
         score = (output_score + tools_score) / 2
     else:
         score = output_score
@@ -78,31 +68,23 @@ def evaluate_agent_response(
 
     if output_matches:
         if case.expected_output_contains:
-            feedback_parts.append(
-                "All required output phrases were present."
-            )
+            feedback_parts.append("All required output phrases were present.")
         else:
             feedback_parts.append("Output matched the expected result.")
     else:
         if case.expected_output_contains:
             feedback_parts.append(
-                "Required output phrases missing: "
-                f"{', '.join(missing_phrases)}."
+                f"Required output phrases missing: {', '.join(missing_phrases)}."
             )
         else:
-            feedback_parts.append(
-                "Output did not match the expected result."
-            )
+            feedback_parts.append("Output did not match the expected result.")
 
     if missing_tools:
         feedback_parts.append(
-            "Expected tools not called successfully: "
-            f"{', '.join(missing_tools)}."
+            f"Expected tools not called successfully: {', '.join(missing_tools)}."
         )
     elif case.expected_tools:
-        feedback_parts.append(
-            "All expected tools were called successfully."
-        )
+        feedback_parts.append("All expected tools were called successfully.")
 
     if not response.success:
         feedback_parts.append("Agent execution was unsuccessful.")

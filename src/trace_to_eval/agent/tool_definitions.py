@@ -1,12 +1,9 @@
-
 TOOLS = [
     {
         "type": "function",
         "function": {
             "name": "calculate",
-            "description": (
-                "Perform arithmetic calculations using two numbers."
-            ),
+            "description": ("Perform arithmetic calculations using two numbers."),
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -32,9 +29,7 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "search_knowledge_base",
-            "description": (
-                "Search the internal employee policy knowledge base."
-            ),
+            "description": ("Search the internal employee policy knowledge base."),
             "parameters": {
                 "type": "object",
                 "properties": {

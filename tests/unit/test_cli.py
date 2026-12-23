@@ -1,4 +1,3 @@
-
 import argparse
 import json
 from datetime import UTC, datetime
@@ -300,9 +299,7 @@ def test_save_results_creates_parent_directory(tmp_path):
 
     assert output_path.exists()
 
-    saved_data = json.loads(
-        output_path.read_text(encoding="utf-8")
-    )
+    saved_data = json.loads(output_path.read_text(encoding="utf-8"))
 
     assert len(saved_data) == 1
     assert saved_data[0]["case_id"] == result.case_id
@@ -314,9 +311,7 @@ def test_save_results_supports_empty_results(tmp_path):
 
     cli.save_results([], output_path)
 
-    assert json.loads(
-        output_path.read_text(encoding="utf-8")
-    ) == []
+    assert json.loads(output_path.read_text(encoding="utf-8")) == []
 
 
 # ---------------------------------------------------------

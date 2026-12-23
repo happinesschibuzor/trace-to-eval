@@ -1,4 +1,3 @@
-
 import json
 from typing import Any
 
@@ -41,9 +40,7 @@ class LLMJudge:
         client: Any | None = None,
     ) -> None:
         if not 0.0 <= pass_threshold <= 1.0:
-            raise ValueError(
-                "pass_threshold must be between 0.0 and 1.0."
-            )
+            raise ValueError("pass_threshold must be between 0.0 and 1.0.")
 
         self.model = model
         self.pass_threshold = pass_threshold
@@ -54,13 +51,9 @@ class LLMJudge:
             settings = get_settings()
 
             if not settings.openai_api_key:
-                raise ValueError(
-                    "OPENAI_API_KEY is required to use the LLM judge."
-                )
+                raise ValueError("OPENAI_API_KEY is required to use the LLM judge.")
 
-            self.client = AsyncOpenAI(
-                api_key=settings.openai_api_key
-            )
+            self.client = AsyncOpenAI(api_key=settings.openai_api_key)
 
     async def evaluate(
         self,
@@ -102,19 +95,15 @@ class LLMJudge:
         content = response.choices[0].message.content
 
         if not content:
-            raise ValueError(
-                "The LLM judge returned an empty response."
-            )
+            raise ValueError("The LLM judge returned an empty response.")
 
-        assessment = JudgeAssessment.model_validate_json(
-            content
-        )
+        assessment = JudgeAssessment.model_validate_json(content)
 
         self._validate_criteria(assessment)
 
-        overall_score = sum(
-            item.score for item in assessment.scores
-        ) / len(JUDGE_CRITERIA)
+        overall_score = sum(item.score for item in assessment.scores) / len(
+            JUDGE_CRITERIA
+        )
 
         return LLMJudgeResult(
             case_id=case.case_id,
@@ -139,7 +128,8 @@ class LLMJudge:
             "expected_output": case.expected_output,
             "actual_output": actual_output,
             "supporting_context": (
-                context if context is not None
+                context
+                if context is not None
                 else "No supporting context was provided."
             ),
         }
@@ -216,14 +206,9 @@ Evaluation data:
     ) -> None:
         """Ensure all four required criteria appear exactly once."""
 
-        received = [
-            item.criterion for item in assessment.scores
-        ]
+        received = [item.criterion for item in assessment.scores]
 
-        if (
-            len(received) != len(JUDGE_CRITERIA)
-            or set(received) != set(JUDGE_CRITERIA)
-        ):
+        if len(received) != len(JUDGE_CRITERIA) or set(received) != set(JUDGE_CRITERIA):
             raise ValueError(
                 "Invalid judge criteria. Expected exactly: "
                 f"{', '.join(JUDGE_CRITERIA)}. "

@@ -1,4 +1,3 @@
-
 import sqlite3
 
 import pytest
@@ -15,9 +14,7 @@ from trace_to_eval.storage.evaluation_store import (
 
 @pytest.fixture
 def store(tmp_path):
-    return SQLiteEvaluationStore(
-        tmp_path / "evaluation_cases.db"
-    )
+    return SQLiteEvaluationStore(tmp_path / "evaluation_cases.db")
 
 
 @pytest.fixture
@@ -48,6 +45,7 @@ def make_evaluation_result(
         iterations=2,
     )
 
+
 def make_evaluation_run(
     run_id: str = "run-1",
     total_cases: int = 2,
@@ -63,6 +61,7 @@ def make_evaluation_run(
         pass_rate=passed_cases / total_cases if total_cases else 0.0,
         average_score=0.75,
     )
+
 
 # --------------------------------------------------
 # Evaluation case storage tests
@@ -226,9 +225,7 @@ def test_list_results_returns_saved_results(store):
 
 def test_list_results_respects_limit(store):
     for index in range(3):
-        store.save_result(
-            make_evaluation_result(case_id=f"case-{index}")
-        )
+        store.save_result(make_evaluation_result(case_id=f"case-{index}"))
 
     results = store.list_results(limit=2)
 
@@ -274,9 +271,7 @@ def test_list_results_for_case_rejects_invalid_limit(store):
 
 def test_count_results(store):
     store.save_result(make_evaluation_result())
-    store.save_result(
-        make_evaluation_result(case_id="case-2")
-    )
+    store.save_result(make_evaluation_result(case_id="case-2"))
 
     assert store.count_results() == 2
 
@@ -304,7 +299,6 @@ def test_duplicate_result_id_raises_integrity_error(store):
 
     with pytest.raises(sqlite3.IntegrityError):
         store.save_result(result)
-
 
 
 # --------------------------------------------------
@@ -350,9 +344,7 @@ def test_list_runs_returns_saved_runs(store):
 
 def test_list_runs_respects_limit(store):
     for index in range(3):
-        store.save_run(
-            make_evaluation_run(run_id=f"run-{index}")
-        )
+        store.save_run(make_evaluation_run(run_id=f"run-{index}"))
 
     assert len(store.list_runs(limit=2)) == 2
 
@@ -387,14 +379,12 @@ def test_list_results_for_run(store):
 
 def test_list_results_for_run_respects_limit(store):
     for index in range(3):
-        result = make_evaluation_result(
-            case_id=f"case-{index}"
-        ).model_copy(update={"run_id": "run-1"})
+        result = make_evaluation_result(case_id=f"case-{index}").model_copy(
+            update={"run_id": "run-1"}
+        )
         store.save_result(result)
 
-    assert len(
-        store.list_results_for_run("run-1", limit=2)
-    ) == 2
+    assert len(store.list_results_for_run("run-1", limit=2)) == 2
 
 
 def test_list_results_for_run_rejects_invalid_limit(store):
@@ -410,9 +400,7 @@ def test_store_persists_runs_and_results_across_instances(tmp_path):
 
     first_store = SQLiteEvaluationStore(database_path)
     run = make_evaluation_run()
-    result = make_evaluation_result().model_copy(
-        update={"run_id": run.run_id}
-    )
+    result = make_evaluation_result().model_copy(update={"run_id": run.run_id})
 
     first_store.save_run(run)
     first_store.save_result(result)
@@ -420,9 +408,7 @@ def test_store_persists_runs_and_results_across_instances(tmp_path):
     second_store = SQLiteEvaluationStore(database_path)
 
     retrieved_run = second_store.get_run(run.run_id)
-    retrieved_results = second_store.list_results_for_run(
-        run.run_id
-    )
+    retrieved_results = second_store.list_results_for_run(run.run_id)
 
     assert retrieved_run is not None
     assert retrieved_run.run_id == run.run_id

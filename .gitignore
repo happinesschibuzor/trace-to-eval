@@ -38,3 +38,15 @@ __pycache__/
 # Build artifacts
 build/
 dist/
+
+# Generated evaluation outputs
+artifacts/baseline-candidate.json
+artifacts/current-results.json
+artifacts/notebook-candidate-results.json
+artifacts/six-case-candidate.json
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+# Generated evaluation artifacts
+artifacts/

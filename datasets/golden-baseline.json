@@ -1,0 +1,116 @@
+[
+  {
+    "result_id": "f2f28977-de64-4314-8f6c-c2d10b833f43",
+    "run_id": "8e2ba0ea-a924-4fba-8884-288e75617ad8",
+    "case_id": "calculator-addition-001",
+    "actual_output": "12 plus 8 equals 20.",
+    "passed": true,
+    "score": 1.0,
+    "expected_output": "The result is 20.",
+    "feedback": "All required output phrases were present. All expected tools were called successfully.",
+    "expected_tools": [
+      "calculate"
+    ],
+    "actual_tools": [
+      "calculate"
+    ],
+    "model": "gpt-4o-mini",
+    "iterations": 2,
+    "evaluated_at": "2026-12-22T18:09:34.923269Z"
+  },
+  {
+    "result_id": "e1b8bfa2-827e-4142-b6fc-cd3de4af6e94",
+    "run_id": "8e2ba0ea-a924-4fba-8884-288e75617ad8",
+    "case_id": "calculator-subtraction-001",
+    "actual_output": "15 minus 9 equals 6.",
+    "passed": true,
+    "score": 1.0,
+    "expected_output": "The result is 6.",
+    "feedback": "All required output phrases were present. All expected tools were called successfully.",
+    "expected_tools": [
+      "calculate"
+    ],
+    "actual_tools": [
+      "calculate"
+    ],
+    "model": "gpt-4o-mini",
+    "iterations": 2,
+    "evaluated_at": "2026-12-22T18:09:36.999046Z"
+  },
+  {
+    "result_id": "d17be3ee-06ae-43c5-bdb2-beb77ea141a5",
+    "run_id": "8e2ba0ea-a924-4fba-8884-288e75617ad8",
+    "case_id": "calculator-multiplication-001",
+    "actual_output": "7 multiplied by 8 is 56.",
+    "passed": true,
+    "score": 1.0,
+    "expected_output": "The result is 56.",
+    "feedback": "All required output phrases were present. All expected tools were called successfully.",
+    "expected_tools": [
+      "calculate"
+    ],
+    "actual_tools": [
+      "calculate"
+    ],
+    "model": "gpt-4o-mini",
+    "iterations": 2,
+    "evaluated_at": "2026-12-22T18:09:39.567850Z"
+  },
+  {
+    "result_id": "13b510d0-1ab7-4489-96e5-d923e3f97136",
+    "run_id": "8e2ba0ea-a924-4fba-8884-288e75617ad8",
+    "case_id": "calculator-division-001",
+    "actual_output": "20 divided by 4 is 5.0.",
+    "passed": true,
+    "score": 1.0,
+    "expected_output": "The result is 5.",
+    "feedback": "All required output phrases were present. All expected tools were called successfully.",
+    "expected_tools": [
+      "calculate"
+    ],
+    "actual_tools": [
+      "calculate"
+    ],
+    "model": "gpt-4o-mini",
+    "iterations": 2,
+    "evaluated_at": "2026-12-22T18:09:41.374805Z"
+  },
+  {
+    "result_id": "ed97679a-3976-4757-a167-fdd8a206064e",
+    "run_id": "8e2ba0ea-a924-4fba-8884-288e75617ad8",
+    "case_id": "hr-annual-leave-001",
+    "actual_output": "Employees are entitled to 20 working days of annual leave per year.",
+    "passed": true,
+    "score": 1.0,
+    "expected_output": "Employees are entitled to 20 working days of annual leave.",
+    "feedback": "All required output phrases were present. All expected tools were called successfully.",
+    "expected_tools": [
+      "search_knowledge_base"
+    ],
+    "actual_tools": [
+      "search_knowledge_base"
+    ],
+    "model": "gpt-4o-mini",
+    "iterations": 2,
+    "evaluated_at": "2026-12-22T18:09:44.833197Z"
+  },
+  {
+    "result_id": "d6c6b669-b292-4d28-ba3d-e9357df31ebc",
+    "run_id": "8e2ba0ea-a924-4fba-8884-288e75617ad8",
+    "case_id": "hr-remote-work-001",
+    "actual_output": "Employees may work remotely up to 3 days per week with manager approval.",
+    "passed": true,
+    "score": 1.0,
+    "expected_output": "Employees can work remotely up to 3 days per week with manager approval.",
+    "feedback": "All required output phrases were present. All expected tools were called successfully.",
+    "expected_tools": [
+      "search_knowledge_base"
+    ],
+    "actual_tools": [
+      "search_knowledge_base"
+    ],
+    "model": "gpt-4o-mini",
+    "iterations": 2,
+    "evaluated_at": "2026-12-22T18:09:46.857211Z"
+  }
+]

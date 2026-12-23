@@ -135,9 +135,7 @@ def test_evaluation_fails_when_agent_execution_is_unsuccessful():
 
 
 def test_evaluation_checks_multiple_expected_tools():
-    case = create_case(
-        expected_tools=["calculator", "knowledge_base"]
-    )
+    case = create_case(expected_tools=["calculator", "knowledge_base"])
 
     response = create_response(
         tool_calls=[
@@ -194,9 +192,7 @@ def test_evaluation_passes_when_required_phrase_is_present():
     case = create_case(expected_output="The result is 20.")
     case.expected_output_contains = ["20"]
 
-    response = create_response(
-        answer="12 plus 8 equals 20."
-    )
+    response = create_response(answer="12 plus 8 equals 20.")
 
     result = evaluate_agent_response(case, response)
 
@@ -209,9 +205,7 @@ def test_evaluation_matches_required_phrase_case_insensitively():
     case = create_case()
     case.expected_output_contains = ["Calculation Successful"]
 
-    response = create_response(
-        answer="CALCULATION SUCCESSFUL"
-    )
+    response = create_response(answer="CALCULATION SUCCESSFUL")
 
     result = evaluate_agent_response(case, response)
 
@@ -222,9 +216,7 @@ def test_required_phrase_does_not_match_partial_word():
     case = create_case()
     case.expected_output_contains = ["20"]
 
-    response = create_response(
-        answer="The result is 120."
-    )
+    response = create_response(answer="The result is 120.")
 
     result = evaluate_agent_response(case, response)
 
@@ -236,9 +228,7 @@ def test_evaluation_fails_when_required_phrase_is_missing():
     case = create_case()
     case.expected_output_contains = ["20"]
 
-    response = create_response(
-        answer="The result is 21."
-    )
+    response = create_response(answer="The result is 21.")
 
     result = evaluate_agent_response(case, response)
 
@@ -250,9 +240,7 @@ def test_all_required_phrases_must_be_present():
     case = create_case()
     case.expected_output_contains = ["20", "correct"]
 
-    response = create_response(
-        answer="The result is 20."
-    )
+    response = create_response(answer="The result is 20.")
 
     result = evaluate_agent_response(case, response)
 
@@ -265,9 +253,7 @@ def test_required_phrases_and_expected_tools_are_independent():
     case.expected_output_contains = ["20"]
     case.expected_tools = ["calculate"]
 
-    response = create_response(
-        answer="12 plus 8 equals 20."
-    )
+    response = create_response(answer="12 plus 8 equals 20.")
 
     result = evaluate_agent_response(case, response)
 
@@ -303,9 +289,7 @@ def test_empty_required_phrase_does_not_match():
     case = create_case()
     case.expected_output_contains = [""]
 
-    response = create_response(
-        answer="The result is 20."
-    )
+    response = create_response(answer="The result is 20.")
 
     result = evaluate_agent_response(case, response)
 

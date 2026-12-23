@@ -1,4 +1,3 @@
-
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -10,18 +9,14 @@ from trace_to_eval.instrumentation.tracing import (
 
 
 def test_tracing_disabled_returns_no_client():
-    with patch(
-        "trace_to_eval.instrumentation.tracing.get_settings"
-    ) as mock_settings:
+    with patch("trace_to_eval.instrumentation.tracing.get_settings") as mock_settings:
         mock_settings.return_value.tracing_enabled = False
 
         assert get_tracing_client() is None
 
 
 def test_missing_credentials_returns_no_client():
-    with patch(
-        "trace_to_eval.instrumentation.tracing.get_settings"
-    ) as mock_settings:
+    with patch("trace_to_eval.instrumentation.tracing.get_settings") as mock_settings:
         mock_settings.return_value.tracing_enabled = True
         mock_settings.return_value.langfuse_public_key = None
         mock_settings.return_value.langfuse_secret_key = None
@@ -33,9 +28,7 @@ def test_langfuse_client_initializes_successfully():
     mock_client = MagicMock()
 
     with (
-        patch(
-            "trace_to_eval.instrumentation.tracing.get_settings"
-        ) as mock_settings,
+        patch("trace_to_eval.instrumentation.tracing.get_settings") as mock_settings,
         patch(
             "trace_to_eval.instrumentation.tracing.get_client",
             return_value=mock_client,
@@ -152,9 +145,7 @@ def test_observation_close_failure_does_not_break_operation():
     mock_context = MagicMock()
 
     mock_context.__enter__.return_value = mock_observation
-    mock_context.__exit__.side_effect = RuntimeError(
-        "Failed to close observation"
-    )
+    mock_context.__exit__.side_effect = RuntimeError("Failed to close observation")
     mock_client.start_as_current_observation.return_value = mock_context
 
     with (
@@ -175,9 +166,7 @@ def test_tracing_failure_does_not_replace_application_exception():
     mock_context = MagicMock()
 
     mock_context.__enter__.return_value = mock_observation
-    mock_observation.update.side_effect = RuntimeError(
-        "Failed to update observation"
-    )
+    mock_observation.update.side_effect = RuntimeError("Failed to update observation")
     mock_context.__exit__.return_value = False
     mock_client.start_as_current_observation.return_value = mock_context
 

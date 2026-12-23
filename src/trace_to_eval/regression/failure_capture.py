@@ -1,4 +1,3 @@
-
 from trace_to_eval.schemas.agent import AgentResponse
 from trace_to_eval.schemas.failure import FailureRecord
 
@@ -12,9 +11,7 @@ def capture_response_failure(
     """Capture unsuccessful agent responses."""
 
     failed_tools = [
-        tool_call
-        for tool_call in response.tool_calls
-        if not tool_call.success
+        tool_call for tool_call in response.tool_calls if not tool_call.success
     ]
 
     if not response.success and failed_tools:
@@ -23,15 +20,11 @@ def capture_response_failure(
 
     elif not response.success:
         failure_type = "iteration_limit"
-        error_message = (
-            "Agent stopped without completing successfully."
-        )
+        error_message = "Agent stopped without completing successfully."
 
     elif failed_tools:
         failure_type = "tool_failure"
-        error_message = (
-            "Agent completed with one or more failed tool executions."
-        )
+        error_message = "Agent completed with one or more failed tool executions."
 
     else:
         return None

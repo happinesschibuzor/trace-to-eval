@@ -1,0 +1,84 @@
+
+[
+  {
+    "case_id": "calculator-addition-001",
+    "name": "Calculator addition",
+    "input": "Calculate 12 plus 8.",
+    "expected_output": "The result is 20.",
+    "expected_output_contains": ["20"],
+    "expected_tools": ["calculate"],
+    "metadata": {
+      "category": "tool_usage",
+      "difficulty": "easy",
+      "operation": "addition"
+    }
+  },
+  {
+    "case_id": "calculator-subtraction-001",
+    "name": "Calculator subtraction",
+    "input": "Calculate 15 minus 9.",
+    "expected_output": "The result is 6.",
+    "expected_output_contains": ["6"],
+    "expected_tools": ["calculate"],
+    "metadata": {
+      "category": "tool_usage",
+      "difficulty": "easy",
+      "operation": "subtraction"
+    }
+  },
+  {
+    "case_id": "calculator-multiplication-001",
+    "name": "Calculator multiplication",
+    "input": "Calculate 7 multiplied by 8.",
+    "expected_output": "The result is 56.",
+    "expected_output_contains": ["56"],
+    "expected_tools": ["calculate"],
+    "metadata": {
+      "category": "tool_usage",
+      "difficulty": "easy",
+      "operation": "multiplication"
+    }
+  },
+  {
+    "case_id": "calculator-division-001",
+    "name": "Calculator division",
+    "input": "Calculate 20 divided by 4.",
+    "expected_output": "The result is 5.",
+    "expected_output_contains": ["5"],
+    "expected_tools": ["calculate"],
+    "metadata": {
+      "category": "tool_usage",
+      "difficulty": "easy",
+      "operation": "division"
+    }
+  },
+  {
+    "case_id": "hr-annual-leave-001",
+    "name": "Annual leave policy retrieval",
+    "input": "According to the employee policy, how many working days of annual leave are employees entitled to?",
+    "expected_output": "Employees are entitled to 20 working days of annual leave.",
+    "expected_output_contains": ["20 working days"],
+    "expected_tools": ["search_knowledge_base"],
+    "metadata": {
+      "category": "knowledge_retrieval",
+      "difficulty": "easy",
+      "topic": "leave_policy"
+    }
+  },
+  {
+    "case_id": "hr-remote-work-001",
+    "name": "Remote work policy retrieval",
+    "input": "What is the maximum number of days employees can work remotely per week, and what approval is required?",
+    "expected_output": "Employees can work remotely up to 3 days per week with manager approval.",
+    "expected_output_contains": [
+      "3 days",
+      "manager approval"
+    ],
+    "expected_tools": ["search_knowledge_base"],
+    "metadata": {
+      "category": "knowledge_retrieval",
+      "difficulty": "medium",
+      "topic": "remote_work"
+    }
+  }
+]

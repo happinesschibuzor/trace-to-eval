@@ -1,4 +1,3 @@
-
 import json
 import logging
 from typing import Any
@@ -39,9 +38,7 @@ class TraceableAgent:
 
         settings = get_settings()
 
-        self.client = client or AsyncOpenAI(
-            api_key=settings.openai_api_key
-        )
+        self.client = client or AsyncOpenAI(api_key=settings.openai_api_key)
         self.model = model
         self.max_iterations = max_iterations
 
@@ -78,18 +75,14 @@ class TraceableAgent:
                     success=True,
                 )
 
-            messages.append(
-                assistant_message.model_dump(exclude_none=True)
-            )
+            messages.append(assistant_message.model_dump(exclude_none=True))
 
             for tool_call in assistant_message.tool_calls:
                 tool_name = tool_call.function.name
                 arguments: dict[str, Any] = {}
 
                 try:
-                    arguments = json.loads(
-                        tool_call.function.arguments
-                    )
+                    arguments = json.loads(tool_call.function.arguments)
 
                     result = execute_tool(tool_name, arguments)
 
@@ -111,10 +104,12 @@ class TraceableAgent:
                         exc_info=True,
                     )
 
-                    result_text = json.dumps({
-                        "error": str(exc),
-                        "tool": tool_name,
-                    })
+                    result_text = json.dumps(
+                        {
+                            "error": str(exc),
+                            "tool": tool_name,
+                        }
+                    )
 
                     executions.append(
                         ToolExecution(
@@ -125,11 +120,13 @@ class TraceableAgent:
                         )
                     )
 
-                messages.append({
-                    "role": "tool",
-                    "tool_call_id": tool_call.id,
-                    "content": result_text,
-                })
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": tool_call.id,
+                        "content": result_text,
+                    }
+                )
 
         return AgentResponse(
             answer="Agent stopped because the maximum iteration limit was reached.",

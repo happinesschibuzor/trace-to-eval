@@ -1,4 +1,3 @@
-
 import sqlite3
 
 import pytest
@@ -14,9 +13,7 @@ from trace_to_eval.storage.evaluation_store import (
 
 @pytest.fixture
 def store(tmp_path):
-    return SQLiteEvaluationStore(
-        tmp_path / "judge_test.db"
-    )
+    return SQLiteEvaluationStore(tmp_path / "judge_test.db")
 
 
 @pytest.fixture
@@ -59,9 +56,7 @@ def test_save_and_get_judge_result(
 ):
     store.save_judge_result(judge_result)
 
-    retrieved = store.get_judge_result(
-        judge_result.judge_result_id
-    )
+    retrieved = store.get_judge_result(judge_result.judge_result_id)
 
     assert retrieved is not None
     assert retrieved.judge_result_id == judge_result.judge_result_id
@@ -91,16 +86,12 @@ def test_filter_judge_results_by_run_id(
 ):
     store.save_judge_result(judge_result)
 
-    results = store.list_judge_results(
-        run_id="run-123"
-    )
+    results = store.list_judge_results(run_id="run-123")
 
     assert len(results) == 1
     assert results[0].run_id == "run-123"
 
-    assert store.list_judge_results(
-        run_id="another-run"
-    ) == []
+    assert store.list_judge_results(run_id="another-run") == []
 
 
 def test_filter_judge_results_by_case_id(
@@ -109,16 +100,12 @@ def test_filter_judge_results_by_case_id(
 ):
     store.save_judge_result(judge_result)
 
-    results = store.list_judge_results(
-        case_id="case-123"
-    )
+    results = store.list_judge_results(case_id="case-123")
 
     assert len(results) == 1
     assert results[0].case_id == "case-123"
 
-    assert store.list_judge_results(
-        case_id="another-case"
-    ) == []
+    assert store.list_judge_results(case_id="another-case") == []
 
 
 def test_filter_judge_results_by_run_and_case(
@@ -134,10 +121,13 @@ def test_filter_judge_results_by_run_and_case(
 
     assert len(results) == 1
 
-    assert store.list_judge_results(
-        run_id="run-123",
-        case_id="another-case",
-    ) == []
+    assert (
+        store.list_judge_results(
+            run_id="run-123",
+            case_id="another-case",
+        )
+        == []
+    )
 
 
 def test_list_judge_results_for_run(
@@ -146,9 +136,7 @@ def test_list_judge_results_for_run(
 ):
     store.save_judge_result(judge_result)
 
-    results = store.list_judge_results_for_run(
-        "run-123"
-    )
+    results = store.list_judge_results_for_run("run-123")
 
     assert len(results) == 1
     assert results[0].run_id == "run-123"
@@ -160,9 +148,7 @@ def test_list_judge_results_for_case(
 ):
     store.save_judge_result(judge_result)
 
-    results = store.list_judge_results_for_case(
-        "case-123"
-    )
+    results = store.list_judge_results_for_case("case-123")
 
     assert len(results) == 1
     assert results[0].case_id == "case-123"
@@ -185,18 +171,12 @@ def test_delete_judge_result(
 ):
     store.save_judge_result(judge_result)
 
-    deleted = store.delete_judge_result(
-        judge_result.judge_result_id
-    )
+    deleted = store.delete_judge_result(judge_result.judge_result_id)
 
     assert deleted is True
-    assert store.get_judge_result(
-        judge_result.judge_result_id
-    ) is None
+    assert store.get_judge_result(judge_result.judge_result_id) is None
 
-    assert store.delete_judge_result(
-        judge_result.judge_result_id
-    ) is False
+    assert store.delete_judge_result(judge_result.judge_result_id) is False
 
 
 def test_judge_result_survives_database_reopening(
@@ -210,9 +190,7 @@ def test_judge_result_survives_database_reopening(
 
     second_store = SQLiteEvaluationStore(database_path)
 
-    retrieved = second_store.get_judge_result(
-        judge_result.judge_result_id
-    )
+    retrieved = second_store.get_judge_result(judge_result.judge_result_id)
 
     assert retrieved is not None
     assert retrieved.case_id == judge_result.case_id
@@ -238,9 +216,7 @@ def test_judge_results_do_not_change_deterministic_results(
     assert store.count_results() == 1
     assert store.count_judge_results() == 1
 
-    retrieved = store.get_result(
-        deterministic_result.result_id
-    )
+    retrieved = store.get_result(deterministic_result.result_id)
 
     assert retrieved is not None
     assert retrieved.score == 1.0

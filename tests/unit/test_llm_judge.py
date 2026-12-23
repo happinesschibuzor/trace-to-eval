@@ -1,4 +1,3 @@
-
 import json
 from types import SimpleNamespace
 
@@ -69,13 +68,7 @@ class FakeCompletions:
         self.call_arguments = kwargs
 
         return SimpleNamespace(
-            choices=[
-                SimpleNamespace(
-                    message=SimpleNamespace(
-                        content=self.content
-                    )
-                )
-            ]
+            choices=[SimpleNamespace(message=SimpleNamespace(content=self.content))]
         )
 
 
@@ -83,9 +76,7 @@ class FakeOpenAIClient:
     """Mock asynchronous OpenAI client."""
 
     def __init__(self, content: str | None):
-        self.chat = SimpleNamespace(
-            completions=FakeCompletions(content)
-        )
+        self.chat = SimpleNamespace(completions=FakeCompletions(content))
 
 
 @pytest.fixture
@@ -136,9 +127,7 @@ async def test_judge_calculates_average_score():
     scores[2]["score"] = 0.6
     scores[3]["score"] = 0.8
 
-    client = FakeOpenAIClient(
-        json.dumps(make_assessment(scores))
-    )
+    client = FakeOpenAIClient(json.dumps(make_assessment(scores)))
 
     judge = LLMJudge(client=client)
 
@@ -158,9 +147,7 @@ async def test_judge_fails_below_pass_threshold():
     for item in scores:
         item["score"] = 0.5
 
-    client = FakeOpenAIClient(
-        json.dumps(make_assessment(scores))
-    )
+    client = FakeOpenAIClient(json.dumps(make_assessment(scores)))
 
     judge = LLMJudge(
         pass_threshold=0.8,
@@ -178,9 +165,7 @@ async def test_judge_fails_below_pass_threshold():
 
 @pytest.mark.asyncio
 async def test_judge_preserves_run_id():
-    client = FakeOpenAIClient(
-        json.dumps(make_assessment())
-    )
+    client = FakeOpenAIClient(json.dumps(make_assessment()))
 
     judge = LLMJudge(client=client)
 
@@ -201,16 +186,12 @@ async def test_judge_passes_context_to_openai(judge):
         context="The calculator returned 4.",
     )
 
-    arguments = (
-        judge.client.chat.completions.call_arguments
-    )
+    arguments = judge.client.chat.completions.call_arguments
 
     assert arguments is not None
     assert arguments["model"] == "test-judge-model"
     assert arguments["temperature"] == 0
-    assert arguments["response_format"] == {
-        "type": "json_object"
-    }
+    assert arguments["response_format"] == {"type": "json_object"}
 
     prompt = arguments["messages"][1]["content"]
 
@@ -234,9 +215,7 @@ async def test_judge_rejects_empty_response():
 
 @pytest.mark.asyncio
 async def test_judge_rejects_malformed_json():
-    client = FakeOpenAIClient(
-        '{"scores": invalid json}'
-    )
+    client = FakeOpenAIClient('{"scores": invalid json}')
 
     judge = LLMJudge(client=client)
 
@@ -251,9 +230,7 @@ async def test_judge_rejects_malformed_json():
 async def test_judge_rejects_missing_criteria():
     scores = make_assessment()["scores"][:3]
 
-    client = FakeOpenAIClient(
-        json.dumps(make_assessment(scores))
-    )
+    client = FakeOpenAIClient(json.dumps(make_assessment(scores)))
 
     judge = LLMJudge(client=client)
 
@@ -270,9 +247,7 @@ async def test_judge_rejects_duplicate_criteria():
 
     scores[3]["criterion"] = "correctness"
 
-    client = FakeOpenAIClient(
-        json.dumps(make_assessment(scores))
-    )
+    client = FakeOpenAIClient(json.dumps(make_assessment(scores)))
 
     judge = LLMJudge(client=client)
 
@@ -292,9 +267,7 @@ async def test_judge_rejects_invalid_score():
 
     scores[0]["score"] = 1.5
 
-    client = FakeOpenAIClient(
-        json.dumps(make_assessment(scores))
-    )
+    client = FakeOpenAIClient(json.dumps(make_assessment(scores)))
 
     judge = LLMJudge(client=client)
 
@@ -312,7 +285,5 @@ def test_judge_rejects_invalid_pass_threshold():
     ):
         LLMJudge(
             pass_threshold=1.5,
-            client=FakeOpenAIClient(
-                json.dumps(make_assessment())
-            ),
+            client=FakeOpenAIClient(json.dumps(make_assessment())),
         )

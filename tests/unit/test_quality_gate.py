@@ -1,4 +1,3 @@
-
 import pytest
 
 from trace_to_eval.regression.quality_gate import (
@@ -63,10 +62,7 @@ def test_quality_gate_fails_when_pass_rate_is_too_low():
 
     assert result.passed is False
     assert result.pass_rate == pytest.approx(1 / 3)
-    assert any(
-        "Pass rate" in reason
-        for reason in result.failure_reasons
-    )
+    assert any("Pass rate" in reason for reason in result.failure_reasons)
 
 
 def test_quality_gate_fails_when_average_score_is_too_low():
@@ -83,10 +79,7 @@ def test_quality_gate_fails_when_average_score_is_too_low():
 
     assert result.passed is False
     assert result.average_score == pytest.approx(0.55)
-    assert any(
-        "Average score" in reason
-        for reason in result.failure_reasons
-    )
+    assert any("Average score" in reason for reason in result.failure_reasons)
 
 
 def test_quality_gate_fails_when_regression_limit_is_exceeded():
@@ -107,10 +100,7 @@ def test_quality_gate_fails_when_regression_limit_is_exceeded():
 
     assert result.passed is False
     assert result.regression_count == 2
-    assert any(
-        "Regression count" in reason
-        for reason in result.failure_reasons
-    )
+    assert any("Regression count" in reason for reason in result.failure_reasons)
 
 
 def test_quality_gate_allows_regressions_within_configured_limit():
@@ -146,10 +136,7 @@ def test_quality_gate_skips_regression_check_without_baseline():
     assert result.passed is True
     assert result.regression_count is None
 
-    check_names = [
-        check.name
-        for check in result.checks
-    ]
+    check_names = [check.name for check in result.checks]
 
     assert "maximum_regressions" not in check_names
 
@@ -164,10 +151,7 @@ def test_quality_gate_fails_for_empty_dataset():
     assert result.pass_rate == 0.0
     assert result.average_score == 0.0
 
-    assert any(
-        "dataset is empty" in reason
-        for reason in result.failure_reasons
-    )
+    assert any("dataset is empty" in reason for reason in result.failure_reasons)
 
 
 @pytest.mark.parametrize(

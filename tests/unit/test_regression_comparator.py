@@ -1,4 +1,3 @@
-
 from trace_to_eval.regression.comparator import compare_evaluation_runs
 from trace_to_eval.schemas.evaluation import EvaluationResult
 

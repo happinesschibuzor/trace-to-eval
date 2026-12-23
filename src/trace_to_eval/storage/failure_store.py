@@ -1,4 +1,3 @@
-
 import sqlite3
 from pathlib import Path
 
@@ -95,17 +94,12 @@ class SQLiteFailureStore:
                 (limit,),
             ).fetchall()
 
-        return [
-            FailureRecord.model_validate_json(row[0])
-            for row in rows
-        ]
+        return [FailureRecord.model_validate_json(row[0]) for row in rows]
 
     def count(self) -> int:
         """Return the total number of stored failures."""
 
         with self._get_connection() as connection:
-            row = connection.execute(
-                "SELECT COUNT(*) FROM failures"
-            ).fetchone()
+            row = connection.execute("SELECT COUNT(*) FROM failures").fetchone()
 
         return int(row[0])

@@ -1,4 +1,3 @@
-
 from typing import Any
 
 from trace_to_eval.schemas.evaluation import (
@@ -34,19 +33,13 @@ def evaluate_quality_gate(
     """
 
     if not 0.0 <= min_pass_rate <= 1.0:
-        raise ValueError(
-            "min_pass_rate must be between 0.0 and 1.0."
-        )
+        raise ValueError("min_pass_rate must be between 0.0 and 1.0.")
 
     if not 0.0 <= min_average_score <= 1.0:
-        raise ValueError(
-            "min_average_score must be between 0.0 and 1.0."
-        )
+        raise ValueError("min_average_score must be between 0.0 and 1.0.")
 
     if max_regressions < 0:
-        raise ValueError(
-            "max_regressions cannot be negative."
-        )
+        raise ValueError("max_regressions cannot be negative.")
 
     total_cases = len(current_results)
 
@@ -54,15 +47,11 @@ def evaluate_quality_gate(
         pass_rate = 0.0
         average_score = 0.0
     else:
-        passed_cases = sum(
-            1 for result in current_results if result.passed
-        )
+        passed_cases = sum(1 for result in current_results if result.passed)
 
         pass_rate = passed_cases / total_cases
 
-        average_score = sum(
-            result.score for result in current_results
-        ) / total_cases
+        average_score = sum(result.score for result in current_results) / total_cases
 
     checks = []
 
@@ -85,12 +74,10 @@ def evaluate_quality_gate(
         actual_value=pass_rate,
         required_value=min_pass_rate,
         message=(
-            f"Pass rate {pass_rate:.2%} meets the required "
-            f"{min_pass_rate:.2%}."
+            f"Pass rate {pass_rate:.2%} meets the required {min_pass_rate:.2%}."
             if pass_rate >= min_pass_rate
             else (
-                f"Pass rate {pass_rate:.2%} is below the "
-                f"required {min_pass_rate:.2%}."
+                f"Pass rate {pass_rate:.2%} is below the required {min_pass_rate:.2%}."
             )
         ),
     )
@@ -127,8 +114,7 @@ def evaluate_quality_gate(
             or regression_count < 0
         ):
             raise ValueError(
-                "comparison regression_count must be "
-                "a non-negative integer."
+                "comparison regression_count must be a non-negative integer."
             )
 
         regression_check = QualityGateCheck(
@@ -148,11 +134,7 @@ def evaluate_quality_gate(
         )
         checks.append(regression_check)
 
-    failure_reasons = [
-        check.message
-        for check in checks
-        if not check.passed
-    ]
+    failure_reasons = [check.message for check in checks if not check.passed]
 
     return QualityGateResult(
         passed=all(check.passed for check in checks),

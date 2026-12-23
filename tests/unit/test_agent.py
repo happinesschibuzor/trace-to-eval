@@ -1,4 +1,3 @@
-
 from types import SimpleNamespace
 
 import pytest
@@ -41,9 +40,7 @@ class FakeCompletions:
 
 class FakeClient:
     def __init__(self, responses):
-        self.chat = SimpleNamespace(
-            completions=FakeCompletions(responses)
-        )
+        self.chat = SimpleNamespace(completions=FakeCompletions(responses))
 
 
 def make_response(content=None, tool_calls=None):
@@ -52,11 +49,7 @@ def make_response(content=None, tool_calls=None):
         tool_calls=tool_calls,
     )
 
-    return SimpleNamespace(
-        choices=[
-            SimpleNamespace(message=message)
-        ]
-    )
+    return SimpleNamespace(choices=[SimpleNamespace(message=message)])
 
 
 def make_tool_call(name, arguments, call_id="call_1"):
@@ -125,9 +118,7 @@ async def test_agent_handles_tool_failure():
 
 @pytest.mark.asyncio
 async def test_agent_returns_direct_answer():
-    responses = [
-        make_response(content="Hello! How can I help you?")
-    ]
+    responses = [make_response(content="Hello! How can I help you?")]
 
     client = FakeClient(responses)
 

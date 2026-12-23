@@ -1,4 +1,3 @@
-
 import argparse
 import asyncio
 import json
@@ -32,9 +31,7 @@ def load_cases(path: Path) -> list[EvaluationCase]:
         data = data.get("cases")
 
     if not isinstance(data, list):
-        raise TypeError(
-            "Dataset must be a JSON list or an object containing 'cases'."
-        )
+        raise TypeError("Dataset must be a JSON list or an object containing 'cases'.")
 
     if not data:
         raise ValueError("Evaluation dataset cannot be empty.")
@@ -65,10 +62,7 @@ def load_baseline(path: Path) -> list[EvaluationResult]:
             "Baseline must be a non-empty JSON list of evaluation results."
         )
 
-    results = [
-        EvaluationResult.model_validate(item)
-        for item in data
-    ]
+    results = [EvaluationResult.model_validate(item) for item in data]
 
     case_ids = [result.case_id for result in results]
 
@@ -107,10 +101,7 @@ def save_results(
 
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    payload = [
-        result.model_dump(mode="json")
-        for result in results
-    ]
+    payload = [result.model_dump(mode="json") for result in results]
 
     path.write_text(
         json.dumps(payload, indent=2),
@@ -243,11 +234,7 @@ async def run_evaluation(args: argparse.Namespace) -> int:
 
     cases = load_cases(args.dataset)
 
-    baseline = (
-        load_baseline(args.baseline)
-        if args.baseline
-        else None
-    )
+    baseline = load_baseline(args.baseline) if args.baseline else None
 
     if baseline is not None:
         validate_baseline_coverage(
@@ -323,8 +310,7 @@ def main() -> None:
     except Exception:
         logger.exception("Evaluation execution failed.")
         print(
-            "ERROR: Evaluation execution failed. "
-            "Check the logs for details.",
+            "ERROR: Evaluation execution failed. Check the logs for details.",
             file=sys.stderr,
         )
         exit_code = 2
